@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>michelle yi portfolio</title>
-<meta name="description" content="Michelle Yi is a human-centered UX & product designer building thoughtful, usable digital products. Selected work: Costco Redesign, Habitat, TravelBuddies, CartSplit." />
+<meta name="description" content="Michelle Yi is a UX & product designer and UIUC information sciences senior (May 2027) who redesigned and shipped No Scroll Alarm: Zonk on the App Store. Selected work: Costco Redesign, Habitat, TravelBuddies, CartSplit." />
 <meta name="theme-color" content="#FFF6E9" />
 <meta property="og:title" content="Michelle Yi — UX & Product Designer" />
 <meta property="og:description" content="Thoughtful, usable digital products. Research in, polish out." />
@@ -369,6 +369,7 @@
   [data-wm="reveal"] .rv-in{min-height:450px;display:grid;grid-template-columns:1fr 1.35fr;align-items:stretch;}
   .rv-list{padding:43.2px 7.2px 21.6px 32.4px;display:flex;flex-direction:column;justify-content:center;}
   .rv-row{display:grid;grid-template-columns:39.6px 1fr auto;gap:12.6px;align-items:center;padding:28.8px 10.8px;border-bottom:1.35px solid rgba(105,74,71,.22);cursor:pointer;transition:padding .4s cubic-bezier(.2,.7,.2,1);}
+  .rv-row:focus-visible{outline:2px solid var(--mint-d);outline-offset:-2px;}
   .rv-row:first-child{border-top:1.35px solid rgba(105,74,71,.22);}
   .rv-row .rnum{font-size:10.8px;font-weight:600;color:var(--ink);}
   .rv-row .rtxt{display:flex;flex-direction:column;gap:0;}
@@ -611,7 +612,7 @@
 
     <div class="hero-sub">
       <div class="hero-lead">
-        <p class="intro h-rise d1"><span class="hello">hi, i'm michelle yi!</span><b>A <span class="hl">human-centered</span> UX &amp; product designer</b> focused on building <span class="hl">thoughtful</span> &amp; <span class="hl">usable</span> digital products.</p>
+        <p class="intro h-rise d1"><span class="hello">hi, i'm michelle yi!</span><b>A <span class="hl">human-centered</span> UX &amp; product designer</b> focused on building <span class="hl">thoughtful</span> &amp; <span class="hl">usable</span> digital products, graduating from UIUC in May 2027.</p>
         <div class="hero-cta h-rise d2">
           <a class="btn btn-primary" href="#work">view my work ↓</a>
           <a class="btn btn-ghost" href="#contact">get in touch</a>
@@ -659,7 +660,7 @@
       <div class="au-col">
         <div class="au-eyebrow au-ln" data-i="0">hi, i'm <span class="au-hl">michelle</span>!</div>
         <p class="au-stmt">
-          <span class="au-ln" data-i="1">i'm a 4th year student studying information sciences at UIUC.</span>
+          <span class="au-ln" data-i="1">i'm a senior studying information sciences at UIUC, graduating in <span class="au-hl">May 2027</span> and looking for full-time UX &amp; product design roles.</span>
           <span class="au-ln" data-i="2">i'm drawn to design because it allows me to address <span class="au-hl">real problems</span> people experience and improve how they interact with existing products, while still leaving room for <span class="au-hl">visual creativity</span>.</span>
           <span class="au-ln" data-i="3">outside of design, i enjoy staying active through volleyball and dancing, as well as eating sweets like ice cream and frosting!</span>
         </p>
@@ -783,10 +784,10 @@
     let activeI=0;
     __P.forEach(function(p,i){
       prev.insertAdjacentHTML('beforeend','<div class="rl'+(i===0?' show':'')+'" data-i="'+i+'">'+__cov(p)+'</div>');
-      const row=document.createElement('div');row.className='rv-row'+(i===0?' on':'');
+      const row=document.createElement(p.url?'a':'div');row.className='rv-row'+(i===0?' on':'');if(p.url)row.href=p.url;
       row.innerHTML='<span class="rnum">0'+(i+1)+'</span><div class="rtxt"><h3>'+__th(p)+'</h3><p class="rdesc">'+p.desc+'</p></div><span class="rgo">↗</span>';
-      row.addEventListener('mouseenter',function(){activeI=i;list.querySelectorAll('.rv-row').forEach(r=>r.classList.remove('on'));row.classList.add('on');prev.querySelectorAll('.rl').forEach(l=>l.classList.toggle('show',+l.dataset.i===i));});
-      if(p.url){row.style.cursor='pointer';row.addEventListener('click',function(){window.location.href=p.url;});}
+      const act=function(){activeI=i;list.querySelectorAll('.rv-row').forEach(r=>r.classList.remove('on'));row.classList.add('on');prev.querySelectorAll('.rl').forEach(l=>l.classList.toggle('show',+l.dataset.i===i));};
+      row.addEventListener('mouseenter',act);row.addEventListener('focus',act);
       list.appendChild(row);
     });
     prev.style.cursor='pointer';
