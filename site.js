@@ -26,7 +26,7 @@ const NL=all('#nav nav a'),hlx=spring(260,24),hlw=spring(260,24),hlo=spring(200,
 function setHl(id){const a=NL.find(a=>a.hash=='#'+id);NL.forEach(n=>{n.classList.toggle('on',n==a);n==a?n.setAttribute('aria-current','true'):n.removeAttribute('aria-current')});hlo.to=a?1:0;if(a){hlx.to=a.offsetLeft;hlw.to=a.offsetWidth;if(hlo.x<.05){hlx.x=hlx.to;hlw.x=hlw.to}}}
 
 /* ---- selected work ---- */
-const TINT={genai:'var(--lilac)',costco:'var(--silver)',habitat:'#e8eae2',cartsplit:'var(--pearl)'};
+const TINT={genai:'#eceaf3',costco:'var(--silver)',habitat:'#e8eae2',cartsplit:'var(--pearl)'};
 const dev=(c,f)=>`<span class="dev ${c}"><img src="w/${f}.webp" alt="" loading="lazy" decoding="async"></span>`,bit=(c,f)=>`<span class="bit ${c}"><img src="w/x-${f}.webp" alt="" loading="lazy" decoding="async"></span>`;
 const bit2=(c,f)=>bit(c,f).replace('w/x-','w/');
 const ART3={genai:bit2('a','ge-board')+bit2('b','ge-hex')+bit2('c','ge-name'),costco:dev('b','co3')+dev('a','co1')+bit('c','co'),habitat:dev('a','hb4')+bit('b','hb2')+bit('c','hb'),cartsplit:dev('a','cs2')+dev('b','cs3')+bit('c','cs')};
