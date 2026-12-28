@@ -7,26 +7,31 @@ const M3=(w,h,Q)=>{const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=Q,sx=x0-x1+x2-x3,sy=y0
 const inkA='#434a42',inkB='#2c3528',barB='#4a573d',lit='#c6d0a2';let inkIn,inkOut;const tints={};
 const tint=(im,c,k)=>{if(tints[k])return tints[k];const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const g=v.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,v.width,v.height);return tints[k]=v};
 const T=(g,s,x,y,px=100,c=inkB,al='left')=>{g.font=`${px}px "Share Tech"`;g.textAlign=al;g.fillStyle=c;g.fillText(s,x,y)},A=(g,k,x,y,z,c=inkB)=>{g.fillStyle=c;const R=ART[k];for(let j=0;j<R.length;j++)for(let i=0;i<R[j].length;i++)if(R[j][i]=='#')g.fillRect(x+i*z,y+j*z,z-.6,z-.6)};
-const M=['WORK','ABOUT','PLAY','CONTACT'],CN=['LinkedIn','Résumé'];
-let view='menu',sel=0,pi=0,ci=0,tick=0,hop=0;
+const M=['WORK','ABOUT','PLAY','CONTACT'],CN=['Email','LinkedIn','Résumé'];let copied=0;
+let view='menu',bk=0,sel=0,pi=0,ci=0,tick=0,hop=0;
 const WORDS=[[58,280,240,102],[58,440,260,95],[58,590,220,92],[58,742,350,96]];/* where each menu word sits in the picture */
-function drawIn(){const g=lcd.getContext('2d'),D_=tint(inkIn,inkB,'d'),L_=tint(inkIn,lit,'l'),cp=(im,x,y,w,h,X=x,Y=y)=>g.drawImage(im,x,y,w,h,X,Y,w,h);g.clearRect(0,0,864,936);g.globalAlpha=.96;cp(D_,40,76,780,150);const row=(y,h)=>{g.fillStyle=barB;g.fillRect(58,y,723,h)};
+function drawIn(){const g=lcd.getContext('2d'),D_=tint(inkIn,inkB,'d'),L_=tint(inkIn,lit,'l'),cp=(im,x,y,w,h,X=x,Y=y)=>g.drawImage(im,x,y,w,h,X,Y,w,h);g.clearRect(0,0,864,936);g.globalAlpha=.96;const row=(y,h)=>{g.fillStyle=barB;g.fillRect(58,y,723,h)};
+ /* inside a section the top row turns into a Back button */
+ if(view=='menu')cp(D_,40,76,780,150);else{if(bk){g.fillStyle=barB;g.fillRect(58,92,388,118)}const c=bk?lit:inkB;g.fillStyle=c;for(let i=0;i<5;i++){g.fillRect(82+i*11,146-i*11,12,12);g.fillRect(82+i*11,146+i*11,12,12)}T(g,'BACK',160,190,112,c);g.fillStyle=inkB;for(let x=58;x<781;x+=16)g.fillRect(x,222,8,6)}
+
  if(view=='menu')WORDS.forEach((w,i)=>{if(i==sel)row(w[1]-7,127);cp(i==sel?L_:D_,...w,w[0],w[1]+(i==sel?4:0))});
  else if(view=='work'){P.forEach((p,i)=>{const x=74+(i%4)*184,y=262+(i>>2)*176;if(i==pi){g.fillStyle=barB;g.fillRect(x-16,y-14,166,162)}A(g,p[0],x+(134-ART[p[0]][0].length*9)/2,y+(134-ART[p[0]].length*9)/2,9,i==pi?lit:inkB)});let px=118;g.font=px+'px "Share Tech"';const w=g.measureText(P[pi][1]).width;if(w>710)px*=710/w;T(g,P[pi][1],420,740,px,inkB,'center');T(g,'OK to open',420,834,66,inkB,'center')}
  else if(view=='about'){['I solve real','problems, and','leave room for','something','beautiful.'].forEach((s,i)=>T(g,s,72,334+i*104,86));const j=hop>0?Math.round(Math.sin(hop*Math.PI)*40):0;const B=tint(inkOut,inkB,'o');g.drawImage(B,296,118,330,466,612,606-j,190,268)}
  else if(view=='play'){T(g,'SHAKE!',420,360,130,inkB,'center');g.drawImage(tint(inkOut,inkB,'o'),296,118,330,466,310,420-Math.abs(Math.sin(tick*5))*48,240,339);A(g,'heart',620,540-Math.abs(Math.sin(tick*5+1))*40,9);A(g,'flower',110,640,9);A(g,'flower',660,640,9);T(g,'press OK again',420,850,62,inkB,'center')}
- else{CN.forEach((t,i)=>{const y=296+i*160;if(i==ci)row(y,127);T(g,t,80,y+92,104,i==ci?lit:inkB)})}g.globalAlpha=1}
+ else{CN.forEach((t,i)=>{const y=250+i*138;if(i==ci)row(y,124);T(g,t,80,y+91,104,i==ci?lit:inkB)});if(!ci)T(g,ME.email,420,756,82,inkB,'center');T(g,ci?'OK to open':copied?'Copied!':'OK to copy',420,842,66,inkB,'center')}g.globalAlpha=1}
 function drawOut(){const g=ext.getContext('2d'),I=tint(inkOut,inkA,'a'),j=hop>0?Math.round(Math.sin(hop*Math.PI)*46):0;g.clearRect(0,0,864,660);g.globalAlpha=.94;g.drawImage(I,0,400,296,260,0,400,296,260);g.drawImage(I,622,400,242,260,622,400,242,260);g.drawImage(I,296,0,326,660,296,-j,326,660);
  if(tick%4.2>4.05){g.clearRect(352,360-j,32,34);g.clearRect(436,364-j,32,34);g.fillStyle=inkA;g.fillRect(356,380-j,24,6);g.fillRect(440,384-j,24,6)}
  if(zone=='contact'&&tick%1.4<.9){T(g,'CALL',110,250,104,inkA);T(g,'ME',610,250,104,inkA)}}
 /* ---- the phone ---- */
 let D,NF,FW,FH,f=0,vf=0,want=0,box={x:0,y:0,s:1},pr=null,ready=0,W,H,sm,lastIn='',lastOut='',mx=0,my=0,tx=0,ty=0;const IM=[];
-const toggle=v=>{want=v;$('lid').setAttribute('aria-label',v?'Close the phone':'Open the phone');say(v?'Phone open. '+M[sel]:'Phone closed');hop=1};
-const open_=u=>PAGES.some(c=>c.id==u)?openCase(u):outside(u),name=()=>say(view=='menu'?M[sel]:view=='work'?P[pi][1]:view=='contact'?CN[ci]:view);
-function act(k){hop=hop>0?hop:1;if(k=='end')return view=='menu'?toggle(0):(view='menu',name());if(k=='home'){view='menu';return name()}if(k=='mail'){view='contact';return name()}if(/^[1-9]$/.test(k)){if(k>PN)return;view='work';pi=k-1;goProject(pi);return name()}
+const toggle=v=>{want=v;if(!v){view='menu';bk=0}$('lid').setAttribute('aria-label',v?'Close the phone':'Open the phone');say(v?'Phone open. '+M[sel]:'Phone closed');hop=1};
+const open_=u=>PAGES.some(c=>c.id==u)?openCase(u):outside(u),name=()=>say(view=='menu'?M[sel]:view=='work'?P[pi][1]:view=='contact'?(ci?CN[ci]:'Email, '+ME.email):view);
+/* Email copies the address, like the button at the bottom of the page. If copying is blocked, it opens a new email */
+const copyMail=async()=>{try{await navigator.clipboard.writeText(ME.email);copied=1;say('Email copied');setTimeout(()=>copied=0,1800)}catch{location.href='mailto:'+ME.email}};
+function act(k){if(k=='back')k='end';hop=hop>0?hop:1;if(k=='end')return view=='menu'?toggle(0):(view='menu',name());if(k=='mail'){view='contact';return name()}if(/^[1-9]$/.test(k)){if(k>PN)return;view='work';pi=k-1;goProject(pi);return name()}
  if(view=='menu'){if(k=='up'||k=='left')sel=(sel+3)%4;if(k=='down'||k=='right')sel=(sel+1)%4;if(k=='ok'){const v=['work','about','play','contact'][sel];view=v;if(v=='play')shake();else if(v!='work')goTo(v)}}
  else if(view=='work'){if(k=='left')pi=(pi+PN-1)%PN;if(k=='right')pi=(pi+1)%PN;if(k=='up'||k=='down')pi=pi>3?pi-4:Math.min(PN-1,pi+4);if(k=='ok'){if(P[pi][2])open_(P[pi][2])}else goProject(pi)}
- else if(view=='contact'){if(/up|down|left|right/.test(k))ci^=1;if(k=='ok')open_([ME.linkedin,ME.resume][ci])}
+ else if(view=='contact'){if(/up|left/.test(k))ci=(ci+2)%3;if(/down|right/.test(k))ci=(ci+1)%3;if(k=='ok'){if(ci)open_([ME.linkedin,ME.resume][ci-1]);else return copyMail()}}
  else if(view=='play'){if(k=='ok')shake()}else if(k=='ok')view='menu';name()}
 function size(){W=innerWidth;H=innerHeight;sm=W<=800;const d=Math.min(devicePixelRatio||1,2);ch.width=W*d;ch.height=H*d}
 const pose={x:.5,y:.5,k:1,dy:0,off:0};/* site.js moves this as you scroll */
@@ -37,16 +42,17 @@ function phone(t,dt){if(still)f=want;else{const K=want?95:120,C=want?14.5:20;for
  place();tx+=(mx-tx)*(1-Math.exp(-dt*4));ty+=(my-ty)*(1-Math.exp(-dt*4));const b=still?0:Math.sin(t*.9)*box.s*7,X=box.x+tx*box.s*14,ring=zone=='contact'&&!want&&!still&&t%2.8<.75?Math.sin(t*95)*box.s*7:0,Y=box.y+b+ty*box.s*10;ph.style.transform=`translate(${X+ring}px,${Y}px) scale(${box.s})`;
  const i=near(f),q=D.f[i],im=IM[i];if(i!=shownF||pr){shownF=i;fg.clearRect(0,0,FW,FH);fg.drawImage(im,0,0,FW,FH);if(pr){pr.t+=dt;const Q=pr.q,k=Math.sin(Math.min(1,pr.t/.18)*Math.PI),cx=(Q[0][0]+Q[2][0])/2,cy=(Q[0][1]+Q[2][1])/2,w=Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1])/2,h=Math.hypot(Q[3][0]-Q[0][0],Q[3][1]-Q[0][1])/2;fg.save();fg.translate(cx,cy);fg.rotate(Math.atan2(Q[1][1]-Q[0][1],Q[1][0]-Q[0][0]));fg.beginPath();fg.roundRect(-w,-h,w*2,h*2,h*.8);fg.clip();fg.rotate(-Math.atan2(Q[1][1]-Q[0][1],Q[1][0]-Q[0][0]));fg.translate(-cx,-cy+4*k);fg.drawImage(im,0,0,FW,FH);fg.fillStyle=`rgba(40,28,24,${.3*k})`;fg.fillRect(0,0,FW,FH);fg.restore();if(pr.t>.18)pr=null}}
  const vi=turn(q.lcd)>1500&&q.open>.5,vo=turn(q.out)>700&&q.open<.5;lcd.style.visibility=vi?'visible':'hidden';ext.style.visibility=vo?'visible':'hidden';if(vi)lcd.style.transform=M3(864,936,q.lcd);if(vo)ext.style.transform=M3(864,660,q.out);
- tick=t;hop=Math.max(0,hop-dt*2.6);const kI=[view,sel,pi,ci,view=='play'?t*14|0:hop>0?t*20|0:0].join(),kO=[zone,tick%1.4<.9,hop>0?t*20|0:0,t%4.2>4.05].join();if(vi&&kI!=lastIn){lastIn=kI;drawIn()}if(vo&&kO!=lastOut){lastOut=kO;drawOut()}
+ tick=t;hop=Math.max(0,hop-dt*2.6);const kI=[view,bk,copied,sel,pi,ci,view=='play'?t*14|0:hop>0?t*20|0:0].join(),kO=[zone,tick%1.4<.9,hop>0?t*20|0:0,t%4.2>4.05].join();if(vi&&kI!=lastIn){lastIn=kI;drawIn()}if(vo&&kO!=lastOut){lastOut=kO;drawOut()}
  const op=f>.97;if(op!=phone.o){phone.o=op;$('keys').style.display=op?'':'none';const L=$('lid').style,Z=op?[.52,.03,.36,.085]:[.18,.41,.52,.45];L.left=FW*Z[0]+'px';L.top=FH*Z[1]+'px';L.width=FW*Z[2]+'px';L.height=FH*Z[3]+'px'}
  const a=D.f,z=a.findIndex(e=>e.open>=f),A1=a[Math.max(0,z-1)],B1=a[z<0?NF-1:z],r=B1.open>A1.open?cl((f-A1.open)/(B1.open-A1.open)):0;return[X+mix(A1.hook[0],B1.hook[0],r)*box.s,Y+mix(A1.hook[1],B1.hook[1],r)*box.s]}
-function build(){const mk=(k,l,Q)=>{const x=Q.map(p=>p[0]),y=Q.map(p=>p[1]),a=Math.min(...x),b=Math.min(...y),e=document.createElement('button');e.ariaLabel=l;e.style.cssText=`left:${a}px;top:${b}px;width:${Math.max(...x)-a}px;height:${Math.max(...y)-b}px`;e.onclick=()=>{pr={q:Q,t:0};act(k)};$('keys').append(e)},q=D,N_={home:'Menu',mail:'Contact',ok:'Select',end:'Back'};
+function build(){const mk=(k,l,Q)=>{const x=Q.map(p=>p[0]),y=Q.map(p=>p[1]),a=Math.min(...x),b=Math.min(...y),e=document.createElement('button');e.ariaLabel=l;e.style.cssText=`left:${a}px;top:${b}px;width:${Math.max(...x)-a}px;height:${Math.max(...y)-b}px`;e.onclick=()=>{pr={q:Q,t:0};act(k)};$('keys').append(e)},q=D,N_={mail:'Contact',back:'Back',ok:'Select',end:'Hang up'};
  for(const[k,Q]of Object.entries(D.keys))mk(k,N_[k]||(P[k-1]?k+', '+P[k-1][1]:k),Q);
  const[c,e]=q.pad,R=Math.hypot(e[0]-c[0],e[1]-c[1]),u=[(e[0]-c[0]),(e[1]-c[1])],v=[u[1],-u[0]],sq=(a,b,z)=>[[-z,-z],[z,-z],[z,z],[-z,z]].map(([i,j])=>[c[0]+u[0]*(a+i)+v[0]*(b-j),c[1]+u[1]*(a+i)+v[1]*(b-j)]);mk('up','Up',sq(0,.72,.27));mk('left','Left',sq(-.72,0,.27));mk('right','Right',sq(.72,0,.27));mk('down','Down',sq(0,-.72,.27));mk('ok','Select',sq(0,0,.4));$('keys').style.display='none'}
 $('lid').onclick=()=>toggle(want?0:1);
-const cell=e=>[e.offsetX/9,e.offsetY/9];lcd.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const[x,y]=cell(e);if(view=='menu')sel=cl((y-30)/17|0,0,3);if(view=='work'&&y>27&&y<68)pi=cl(cl((x-6)/20.4|0,0,3)+(y>47.5?4:0),0,PN-1);if(view=='contact')ci=y>49?1:0});
-lcd.addEventListener('click',e=>{const[x,y]=cell(e);if(view=='menu')sel=cl((y-30)/17|0,0,3);if(view=='contact')ci=y>49?1:0;if(view=='work'&&y<69){const n=cl(cl((x-6)/20.4|0,0,3)+(y>47.5?4:0),0,PN-1);if(n!=pi){pi=n;return name()}}act('ok')});
-$('ph').addEventListener('keydown',e=>{const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Backspace:'end'}[e.key];if(!k||!want)return;e.preventDefault();act(k)});
+const cell=e=>[e.offsetX/9,e.offsetY/9];lcd.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const[x,y]=cell(e);bk=+(view!='menu'&&y<25);if(bk)return;if(view=='menu')sel=cl((y-30)/17|0,0,3);if(view=='work'&&y>27&&y<68)pi=cl(cl((x-6)/20.4|0,0,3)+(y>47.5?4:0),0,PN-1);if(view=='contact'&&y<74)ci=cl((y-27.4)/15.4|0,0,2)});
+lcd.addEventListener('pointerleave',()=>bk=0);
+lcd.addEventListener('click',e=>{const[x,y]=cell(e);if(view!='menu'&&y<25){bk=0;return act('end')}if(view=='menu')sel=cl((y-30)/17|0,0,3);if(view=='contact'&&y<74)ci=cl((y-27.4)/15.4|0,0,2);if(view=='work'&&y<69){const n=cl(cl((x-6)/20.4|0,0,3)+(y>47.5?4:0),0,PN-1);if(n!=pi){pi=n;return name()}}act('ok')});
+$('ph').addEventListener('keydown',e=>{const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Backspace:'end',Escape:'end'}[e.key];if(!k||!want)return;e.preventDefault();act(k)});
 /* ---- keychains. everything is measured in phone pixels (k = how big the phone is on screen).
    strands are straightened photographs, bent back along a simulated string ---- */
 const NAMES=['chain','hchain','pearls','rings','bead','bunny','heart','bow','knot','ring','g1','g2','g3','g4','c1','c2','c3'],SPR={},SHD={};

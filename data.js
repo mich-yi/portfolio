@@ -27,7 +27,7 @@ const OPEN=CASES.filter(c=>!c.soon),PROJECTS=[...OPEN.map(c=>({id:c.id,icon:c.ic
 const SHIPPED=[
 {id:'zonk',n:'Zonk',tag:'iPhone app',icon:'d/icon-zonk.webp',d:'An alarm app that keeps you off your feed until you’re actually up. I redesigned every screen.',u:'https://apps.apple.com/us/app/no-scroll-alarm-zonk/id6772090000',l:'Open in the App Store'},
 {id:'hack',n:'HackIllinois',tag:'Pro Track page',icon:'d/icon-hack.webp',d:'The page for the hackathon’s advanced track. The dev team built and launched it from my hi‑fi prototype.',u:'https://register.hackillinois.org/challenge',l:'Visit the page'},
-{id:'fti',n:'Fashion Tech Intelligence',tag:'Publication',icon:'d/icon-fti.webp',d:'An online publication about fashion, AI and data, in English and Korean. I designed and built it.',u:'https://www.fashiontechintelligence.com/',l:'Visit the site'}];
+{id:'fti',n:'Fashion Tech Intelligence',tag:'Publication',icon:'d/icon-fti.webp',d:'An online publication about fashion, AI and data, in English and Korean. I designed, built and launched the website for its author.',u:'https://www.fashiontechintelligence.com/',l:'Visit the site'}];
 /* The playground: ENCORE! is the big playable card (the game is in game.js), the others are windows with a screenshot from k/ */
 const PLAY=[
 {id:'encore',n:'ENCORE!',t:'A K‑pop rhythm game I’m making for Roblox. It’s early, but you can try the idea here.'},
