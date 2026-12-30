@@ -1,9 +1,9 @@
 /* Everything you would want to edit is in this file. */
 const ME={email:'yi52@illinois.edu',linkedin:'https://linkedin.com/in/michieyi',resume:'https://www.michyi.com/Michelle%20Yi%20Resume.pdf'};
 /* made: [screenshot in s/, title, what it does]. To swap a screenshot, replace the file in s/ and keep its name. */
-/* soon:true shows a "Coming soon" tag and keeps the page closed. Delete it to open the page (genai.js has to be in index.html). */
+/* Add soon:true to a project to show a "Coming soon" tag and keep its page closed. */
 const CASES=[
-{id:'genai',soon:true,name:'GenAI',full:'GenAI platform at AbbVie',icon:'spark',kind:'Work',year:'2026',tint:'#e6e0f1',
+{id:'genai',name:'GenAI',full:'GenAI platform at AbbVie',icon:'spark',kind:'Work',year:'2026',tint:'#ece0e3',
  line:'Rebuilding a color system and turning prototypes into designs engineers could build.',
  short:'I rebuilt the color system for an internal GenAI platform and turned prototypes into clear designs.'},
 {id:'costco',name:'Costco',full:'Costco Redesign',icon:'cart',kind:'Redesign',year:'2026',tint:'#f7e1e3',
